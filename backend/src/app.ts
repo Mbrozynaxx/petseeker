@@ -7,6 +7,7 @@ import requestLogger from './middleware/requestLogger';
 import errorHandler from './middleware/errorHandler';
 import catsRouter from './routes/cats';
 import encountersRouter from './routes/encounters';
+import photosRouter from './routes/photos';
 import { listEncountersByCat } from './controllers/encountersController';
 
 const app = express();
@@ -21,6 +22,7 @@ app.get('/api/health', (_req: Request, res: Response) => {
 
 app.use('/api/cats', catsRouter);
 app.use('/api/encounters', encountersRouter);
+app.use('/api/photos', photosRouter);
 app.get('/api/cats/:catId/encounters', listEncountersByCat);
 
 // 404 handler for unmatched routes
