@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(openspec instructions *)",
+      "Bash(npm install *)",
+      "Bash(npx tsc *)",
+      "WebSearch",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git merge *)",
+      "Bash(npm test *)",
+      "Bash(powershell.exe -Command ' *)",
+      "Bash(powershell.exe -ExecutionPolicy Bypass -File \"C:\\\\Users\\\\mzoy\\\\AppData\\\\Local\\\\Temp\\\\accept_licenses.ps1\")"
+    ]
+  }
+}
