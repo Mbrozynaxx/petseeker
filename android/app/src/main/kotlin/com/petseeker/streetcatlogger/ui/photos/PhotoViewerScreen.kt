@@ -1,6 +1,7 @@
 package com.petseeker.streetcatlogger.ui.photos
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
@@ -10,13 +11,13 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import coil.compose.AsyncImage
 import com.petseeker.streetcatlogger.data.remote.NetworkConfig
-import me.saket.zoomable.rememberZoomableState
-import me.saket.zoomable.zoomable
 
 @Composable
 fun PhotoViewerScreen(
@@ -26,6 +27,9 @@ fun PhotoViewerScreen(
 ) {
     val uiState by viewModel.uiState.collectAsState()
     var showDeleteDialog by remember { mutableStateOf(false) }
+    var scale by remember { mutableFloatStateOf(1f) }
+    var offsetX by remember { mutableFloatStateOf(0f) }
+    var offsetY by remember { mutableFloatStateOf(0f) }
 
     LaunchedEffect(uiState.deleted) { if (uiState.deleted) onNavigateBack() }
 
@@ -49,17 +53,27 @@ fun PhotoViewerScreen(
             .fillMaxSize()
             .background(Color.Black)
     ) {
-        val zoomableState = rememberZoomableState()
         AsyncImage(
             model = "${NetworkConfig.BASE_URL}api/photos/$photoId",
             contentDescription = "Full size photo",
             contentScale = ContentScale.Fit,
             modifier = Modifier
                 .fillMaxSize()
-                .zoomable(zoomableState)
+                .pointerInput(Unit) {
+                    detectTransformGestures { _, pan, zoom, _ ->
+                        scale = (scale * zoom).coerceIn(1f, 5f)
+                        offsetX += pan.x
+                        offsetY += pan.y
+                    }
+                }
+                .graphicsLayer(
+                    scaleX = scale,
+                    scaleY = scale,
+                    translationX = offsetX,
+                    translationY = offsetY
+                )
         )
 
-        // Top bar overlay
         Row(
             modifier = Modifier
                 .fillMaxWidth()
