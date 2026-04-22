@@ -35,3 +35,7 @@ android/*.keystore
 
 # Test coverage
 coverage/
+
+# Large SDK downloads
+*.zip
+commandlinetools-*.zip
